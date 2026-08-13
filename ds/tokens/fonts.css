@@ -1,0 +1,24 @@
+/* Launchpad type.
+   Mustica Pro (Alifinart Studio) is the brand face — supplied as a single SemiBold
+   OTF, so it is declared at weight 600 only and used for every heading, title,
+   label and the wordmark.
+   Light weights (200–300) drive the big display figures and are NOT in the supplied
+   file; Plus Jakarta Sans stands in for those and for body text until the rest of
+   the Mustica Pro family is provided. SUBSTITUTION — flagged in readme.md. */
+@font-face{
+  font-family:"Mustica Pro";
+  src:url("../assets/fonts/MusticaPro-SemiBold.otf") format("opentype");
+  font-weight:600;
+  font-style:normal;
+  font-display:swap;
+}
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap");
+
+:root{
+  /* Brand face — semibold only. Headings, card titles, labels, wordmark. */
+  --font-brand:"Mustica Pro","Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  /* Text face — body and the light display figures. */
+  --font-sans:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --font-display:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,monospace;
+}

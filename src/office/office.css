@@ -1,0 +1,71 @@
+/* Office-specific rules. Surfaces come from the generated token object in
+   theme.js, so this file only holds what an inline style object cannot express. */
+
+/* The office fills the viewport and scrolls in panes, not as a page. */
+html, body { height: 100%; overflow: hidden; }
+
+/* Clickable table rows lift on hover, in both themes. */
+.of-row { transition: background var(--dur-fast) var(--ease-standard); }
+.of-row:hover { background: color-mix(in srgb, currentColor 5%, transparent); }
+
+/* Cards on the dashboard gain a blue hairline on hover. */
+.of-card { transition: box-shadow var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
+.of-card:hover { border-color: var(--blue-400) !important; }
+
+/* Wide tables scroll inside their own pane rather than the whole screen. */
+.of-scroll { overflow-x: auto; }
+
+/* Buttons in the office are unstyled by default; the kit supplies the look. */
+.of-main button { font-family: var(--font-brand); }
+
+/* Two-column screens stack once there is no room for both. */
+@media (max-width: 1100px) {
+  .of-two-col { grid-template-columns: 1fr !important; }
+  .of-cap-row { grid-template-columns: 1fr !important; row-gap: 12px; }
+}
+
+/* The agenda rail is the first thing to go: it is context, not the work.
+   Below this width the main pane needs every pixel. */
+@media (max-width: 1180px) {
+  .of-rail { display: none !important; }
+}
+
+/* Then the nav narrows to a compact rail — icons would need a new design, so
+   it keeps its labels and just gives back 60px. */
+@media (max-width: 1000px) {
+  .of-nav { width: 140px !important; }
+  .of-nav .of-nav-label { font-size: 11.5px !important; }
+}
+
+/* Below tablet the nav becomes a horizontal strip above the work, so the whole
+   app still fits on a narrow window. */
+@media (max-width: 820px) {
+  .of-shell { flex-direction: column !important; height: auto !important; min-height: 100vh; }
+  html, body { overflow: auto; height: auto; }
+
+  .of-nav {
+    width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 12px;
+    overflow: visible;
+  }
+  .of-nav > div { margin-bottom: 0 !important; display: contents; }
+  .of-nav .of-nav-group { display: none; }        /* group headings add noise here */
+  .of-nav .of-nav-brand { padding: 0 8px 0 0 !important; }
+  .of-nav .of-nav-brand img { height: 22px !important; }
+  .of-nav .of-nav-search { display: none !important; }
+  /* These two keep their own box in the strip — `display: contents` above would
+     dissolve the avatar block and the switcher pill into loose flex items. */
+  .of-nav .of-nav-me { display: flex !important; margin-top: 0 !important; border-top: none !important; padding: 0 0 0 8px !important; }
+  .of-nav .of-nav-switch { display: block !important; margin-top: 0 !important; padding: 0 0 0 8px !important; }
+  .of-nav button { margin: 0 !important; width: auto !important; }
+
+  .of-main { overflow: visible !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .of-row, .of-card { transition: none; }
+}

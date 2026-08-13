@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// Everything under launchpad/ is only ever touched through the Cloud Functions,
+// which run with admin credentials and ignore these rules. Nothing should reach
+// Firestore straight from a browser, so nothing is allowed to.
+//
+// That is now a permission boundary rather than tidiness. The collection holds
+// three kinds of document and two of them decide what people may do:
+//
+//   launchpad/shared                  the record; the ops layer stamps the actor
+//   launchpad/policy                  the capability matrix — a browser able to
+//                                     write this could grant itself 'settings'
+//   launchpad/rate-<uid>-<YYYYMMDDHH> the AI spend budget, one per person, hour
+//
+// There is no Firebase Auth in this app — identity is the __session cookie the
+// functions mint and verify — so there is no signed-in principal these rules
+// could ever usefully allow. Deny is the whole rule.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

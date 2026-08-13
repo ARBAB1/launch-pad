@@ -1,0 +1,259 @@
+{
+  "secret": "h-p-GLc5yPCD_ZqcpkTPwdYT8l-QatA_P00uaMRkl4g",
+  "epoch": 1,
+  "users": [
+    {
+      "u": "ahad",
+      "name": "Abdul Ahad",
+      "role": "Admin",
+      "teamId": null,
+      "email": "abdulahad@skyhighdesigns.com",
+      "pw": "pbkdf2$sha256$12000$crPLeLW1sZ-a138S5fNG6A$PhwdTbd6W4YBniaob8hP-1aQW4vbRzUKsjQVLHggIHo"
+    },
+    {
+      "u": "ahmed",
+      "name": "Ahmed",
+      "role": "SEO",
+      "teamId": "seo",
+      "email": "ahmed@skyhighdesigns.com",
+      "pw": "pbkdf2$sha256$12000$qjm9psziZgDE2HSeHB5hTg$Q8VuXofBaUoUUWNMdqp980O3bP5OpvsQgwr-1bnv1ck"
+    },
+    {
+      "u": "joe",
+      "name": "Joe",
+      "role": "",
+      "teamId": null,
+      "email": "joe@skyhighdesigns.com",
+      "pw": "pbkdf2$sha256$12000$9zb2yuStE1XU9J2LHDqLaw$0PxWkHDO8bkBkQ4v9W3BTdhtuMzzU9xs1ImCHtioETw"
+    }
+  ],
+  "pbkdf2": [
+    {
+      "password": "correct horse battery staple",
+      "salt_b64u": "gTBDNr5pS2GsqcND9AeQrw",
+      "iters": 12000,
+      "expect_b64u": "LGEsQIzjz6Bh874-aD-AD_1qr5WyOMB56bGrmWj3UzI"
+    },
+    {
+      "password": "pässwörd ünïcode ✓",
+      "salt_b64u": "lgjXoQXeYeo6FyaYAW36Yw",
+      "iters": 12000,
+      "expect_b64u": "gI-qf0uem-Sc7nK0zPXStU6J0qq29hUVmwUyUZe8mhM"
+    }
+  ],
+  "passwords": [
+    {
+      "stored": "pbkdf2$sha256$12000$qjm9psziZgDE2HSeHB5hTg$Q8VuXofBaUoUUWNMdqp980O3bP5OpvsQgwr-1bnv1ck",
+      "password": "Kd3Xw8mZq1Vt7pRb5nYs",
+      "valid": true
+    },
+    {
+      "stored": "pbkdf2$sha256$12000$qjm9psziZgDE2HSeHB5hTg$Q8VuXofBaUoUUWNMdqp980O3bP5OpvsQgwr-1bnv1ck",
+      "password": "7hQm2vKp9xRt4wZn6bLy",
+      "valid": false
+    }
+  ],
+  "tokens": [
+    {
+      "name": "valid",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780000500,
+      "expect": {
+        "u": "ahad"
+      }
+    },
+    {
+      "name": "expired",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780043200,
+      "expect": null
+    },
+    {
+      "name": "wrong-epoch",
+      "token": "lp1.eyJlIjoyLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImZjOWVkYzVjIiwidSI6ImFobWVkIn0.niC5sldswcLa-Ti26EjCNrM9Q553XkXUKuaLUiVPjP0",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "tampered-payload",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifA.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "tampered-sig",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLA",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "revoked-k",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImEyZDRiN2FjIiwidSI6ImFoYWQifQ.LOPx0fDNmQrY03pOf9lxLnD1X-TI645jhNrmEa4E5Ss",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "unknown-user",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImEyZDRiN2FjIiwidSI6Im5vYm9keSJ9.vogQVfmjGVB7yQzaP9ntqKmwMoN626ULhJ5vr_wMJkI",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "not-lp1",
+      "token": "lp2.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "epoch-unset-blank",
+      "epoch": "",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780000500,
+      "expect": {
+        "u": "ahad"
+      }
+    },
+    {
+      "name": "epoch-unset-null",
+      "epoch": null,
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780000500,
+      "expect": {
+        "u": "ahad"
+      }
+    },
+    {
+      "name": "epoch-zero-under-default",
+      "epoch": "",
+      "token": "lp1.eyJlIjowLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.t7vsmsEbQ_EZsf8FYgAhx7BiMs0O7INsYtGpPmp1Z7Y",
+      "now": 1780000500,
+      "expect": null
+    },
+    {
+      "name": "epoch-zero-explicit",
+      "epoch": 0,
+      "token": "lp1.eyJlIjowLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.t7vsmsEbQ_EZsf8FYgAhx7BiMs0O7INsYtGpPmp1Z7Y",
+      "now": 1780000500,
+      "expect": {
+        "u": "ahad"
+      }
+    },
+    {
+      "name": "epoch-from-text",
+      "epoch": "2",
+      "token": "lp1.eyJlIjoyLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImZjOWVkYzVjIiwidSI6ImFobWVkIn0.niC5sldswcLa-Ti26EjCNrM9Q553XkXUKuaLUiVPjP0",
+      "now": 1780000500,
+      "expect": {
+        "u": "ahmed"
+      }
+    },
+    {
+      "name": "epoch-not-an-integer",
+      "epoch": "two",
+      "token": "lp1.eyJlIjoxLCJleHAiOjE3ODAwNDMyMDAsImlhdCI6MTc4MDAwMDAwMCwiayI6ImY4YmI2YmFlIiwidSI6ImFoYWQifQ.807TsOyorrrou8kjcjKR_sLrWewEK-2KlRByzkA5qLs",
+      "now": 1780000500,
+      "expect": null
+    }
+  ],
+  "caps": [
+    {
+      "role": "Admin",
+      "overrides": {},
+      "expect": {
+        "officeAccess": true,
+        "switchApps": true,
+        "billing": true,
+        "sales": true,
+        "sendFiles": true,
+        "assign": true,
+        "complete": true,
+        "approve": true,
+        "upsell": true,
+        "oversight": true,
+        "settings": true,
+        "assistant": true,
+        "aiKeys": true
+      }
+    },
+    {
+      "role": "SEO",
+      "overrides": {},
+      "expect": {
+        "officeAccess": false,
+        "switchApps": false,
+        "billing": false,
+        "sales": false,
+        "sendFiles": false,
+        "assign": false,
+        "complete": true,
+        "approve": false,
+        "upsell": false,
+        "oversight": false,
+        "settings": false,
+        "assistant": false,
+        "aiKeys": false
+      }
+    },
+    {
+      "role": "Project mgr",
+      "overrides": {
+        "billing:1": false
+      },
+      "expect": {
+        "officeAccess": true,
+        "switchApps": false,
+        "billing": false,
+        "sales": true,
+        "sendFiles": true,
+        "assign": true,
+        "complete": true,
+        "approve": true,
+        "upsell": true,
+        "oversight": true,
+        "settings": false,
+        "assistant": false,
+        "aiKeys": false
+      }
+    },
+    {
+      "role": "",
+      "overrides": {},
+      "expect": {
+        "officeAccess": false,
+        "switchApps": false,
+        "billing": false,
+        "sales": false,
+        "sendFiles": false,
+        "assign": false,
+        "complete": false,
+        "approve": false,
+        "upsell": false,
+        "oversight": false,
+        "settings": false,
+        "assistant": false,
+        "aiKeys": false
+      }
+    },
+    {
+      "role": "Admin",
+      "overrides": {
+        "assistant:0": false
+      },
+      "expect": {
+        "officeAccess": true,
+        "switchApps": true,
+        "billing": true,
+        "sales": true,
+        "sendFiles": true,
+        "assign": true,
+        "complete": true,
+        "approve": true,
+        "upsell": true,
+        "oversight": true,
+        "settings": true,
+        "assistant": true,
+        "aiKeys": true
+      }
+    }
+  ]
+}

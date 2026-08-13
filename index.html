@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Pad</title>
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="ds/styles.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--surface-page);
+    color: var(--ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+  main { width: 100%; max-width: 760px; }
+  .mark {
+    background: #fff;
+    border-radius: var(--r-pill);
+    padding: 12px 18px;
+    display: inline-flex;
+    box-shadow: var(--shadow-card);
+  }
+  .mark img { height: 30px; width: auto; display: block; }
+  h1 {
+    font: 300 40px/1.05 var(--font-display);
+    letter-spacing: var(--ls-display);
+    margin: 26px 0 0;
+  }
+  .lede {
+    font: 400 13px/1.7 var(--font-brand);
+    color: rgba(20, 33, 58, .6);
+    margin-top: 10px;
+    max-width: 520px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--gap-card);
+    margin-top: 28px;
+  }
+  a.card {
+    display: block;
+    background: var(--surface-card);
+    border: 1px solid rgba(20, 46, 86, .05);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-card);
+    padding: var(--pad-card);
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow var(--dur-base) var(--ease-standard),
+                border-color var(--dur-base) var(--ease-standard);
+  }
+  a.card:hover {
+    box-shadow: var(--shadow-raised);
+    border-color: var(--blue-200);
+    text-decoration: none;
+  }
+  a.card:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .kicker { font: 600 11px/1.25 var(--font-brand); color: var(--blue-600); }
+  .title { font: 600 16px/1.25 var(--font-brand); margin-top: 8px; }
+  .body { font: 400 12px/1.6 var(--font-brand); color: rgba(20, 33, 58, .6); margin-top: 7px; }
+  .list { font: 400 11.5px/1.9 var(--font-brand); color: rgba(20, 33, 58, .5); margin-top: 12px; }
+  .go { font: 600 11px/1.2 var(--font-brand); color: var(--blue-600); margin-top: 14px; }
+  footer {
+    font: 400 11px/1.6 var(--font-brand);
+    color: rgba(20, 33, 58, .45);
+    margin-top: 26px;
+    max-width: 560px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark"><img src="assets/logo.png" alt="Launch Pad" /></div>
+
+  <h1>Launch Pad</h1>
+  <p class="lede">
+    The project and sales system for Sky High Designs. Two sides: what the office runs,
+    and what each person on the team is asked to do.
+  </p>
+
+  <div class="grid">
+    <a class="card" href="office.html">
+      <div class="kicker">Office</div>
+      <div class="title">Run the agency</div>
+      <div class="body">
+        Every client, project, deadline and pound. Clients, sales, tasks, capacity,
+        invoices, processes and reports.
+      </div>
+      <div class="list">
+        21 screens · light and dark<br>
+        Signed in as Abdul Ahad, admin
+      </div>
+      <div class="go">Open the office ›</div>
+    </a>
+
+    <a class="card" href="team.html">
+      <div class="kicker">Team</div>
+      <div class="title">Do the work</div>
+      <div class="body">
+        Your queue, your clients, your deliverables. Tick work off, log what you
+        produced, send files to the office.
+      </div>
+      <div class="list">
+        Four roles · plus an account with none<br>
+        Pricing and contracts stay with the office
+      </div>
+      <div class="go">Open the team app ›</div>
+    </a>
+  </div>
+
+  <footer>
+    Both sides keep their own record in this browser. Nothing is sent anywhere.
+  </footer>
+</main>
+</body>
+</html>

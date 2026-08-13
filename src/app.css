@@ -1,0 +1,79 @@
+/* App-level styling. Everything visual comes from the design-system tokens;
+   this file only holds the page frame and the handful of rules that cannot be
+   expressed as inline style objects (pseudo-classes, keyframes, scrollbars). */
+
+body {
+  margin: 0;
+  background: #EEF3FA;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, button, select {
+  font-family: var(--font-sans);
+}
+
+a { color: var(--text-link); text-decoration: none; }
+a:hover { color: var(--blue-600); }
+
+/* Focus is visible, never removed — design system "States". */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-pill);
+}
+
+/* Hover lift for rows that are actually clickable. */
+.lp-row-click { transition: background var(--dur-fast) var(--ease-standard); }
+.lp-row-click:hover { background: var(--grey-50); }
+
+/* Cards gain a raised shadow and a blue hairline on hover — "States". */
+.lp-card-hover { transition: box-shadow var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
+.lp-card-hover:hover { box-shadow: var(--shadow-raised); border-color: var(--blue-200); }
+
+/* Modal entrance: fade + short slide, 320ms, no bounce — "Motion". */
+@keyframes lp-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes lp-rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.lp-scrim { animation: lp-fade var(--dur-base) var(--ease-standard) both; }
+.lp-sheet { animation: lp-rise var(--dur-slow) var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-scrim, .lp-sheet { animation: none; }
+  * { transition: none !important; }
+}
+
+/* Dropzone active state while a file is dragged over it. */
+.lp-drop { transition: background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+.lp-drop.is-over { background: var(--blue-50); border-color: var(--blue-400); }
+
+/* The three headline figures: right-aligned beside the greeting on wide
+   screens, an equal three-up row once the greeting takes the full width. */
+.lp-figures {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.lp-figures > * { flex: 1 1 118px; max-width: 180px; display: flex; flex-direction: column; }
+
+/* The dashboard collapses to a single column on narrow viewports. */
+@media (max-width: 1080px) {
+  .lp-dash-grid { grid-template-columns: 1fr !important; }
+  .lp-projects-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 720px) {
+  .lp-figures { width: 100%; flex-wrap: nowrap; }
+  .lp-figures > * { flex: 1 1 0; max-width: none; min-width: 0; }
+  .lp-figures section { padding: 14px; }
+
+  /* Due badge and "Log work" drop under the task title rather than squeezing it. */
+  .lp-queue-row { grid-template-columns: 22px 1fr !important; row-gap: 9px; }
+  .lp-queue-actions { grid-column: 2; justify-self: start; }
+}
+
+/* Wide data tables scroll inside themselves rather than the page. */
+.lp-table-scroll { overflow-x: auto; }
+.lp-table-scroll > * { min-width: 640px; }

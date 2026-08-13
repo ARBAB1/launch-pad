@@ -1,0 +1,10 @@
+:root{
+  --r-xs:6px;
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:16px;
+  --r-xl:20px;   /* standard card */
+  --r-2xl:26px;  /* dark panel, hero card */
+  --r-3xl:32px;  /* app shell */
+  --r-pill:999px;
+}

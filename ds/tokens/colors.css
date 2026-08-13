@@ -1,0 +1,71 @@
+:root{
+  /* Blue — the single brand hue. Actions, active states, live data. */
+  --blue-700:#0B47A8;
+  --blue-600:#0F57C4;
+  --blue-500:#1668E3;
+  --blue-400:#2E86FF;
+  --blue-300:#6FB0FF;
+  --blue-200:#AFD1FF;
+  --blue-100:#DBE9FD;
+  --blue-50:#EEF4FE;
+
+  /* Navy — the "solid" counterweight: filled chips, dark panels, dense data. */
+  --navy-900:#0E2547;
+  --navy-800:#143260;
+  --navy-700:#1B4079;
+  --navy-600:#23508F;
+  --navy-500:#2E62A8;
+
+  /* Ink — text. Never pure black. */
+  --ink-900:#14213A;
+  --ink-700:#33415C;
+  --ink-600:#55637A;
+  --ink-500:#6E7A90;
+  --ink-400:#8C97AB;
+  --ink-300:#AEB8C7;
+
+  /* Neutrals / surfaces */
+  --white:#FFFFFF;
+  --grey-50:#F7FAFD;
+  --grey-100:#F2F6FC;
+  --grey-200:#E9EFF7;
+  --grey-300:#E4EBF5;
+  --grey-400:#D5DEEB;
+
+  /* Semantic — ADDITION. The source screenshot only ever states status in blue
+     or navy; these exist so consumers do not invent their own. Use sparingly. */
+  --success-500:#17A66B;
+  --success-50:#E4F6EE;
+  --warning-500:#E8A33D;
+  --warning-50:#FDF2E0;
+  --danger-500:#D94A4A;
+  --danger-50:#FBE9E9;
+
+  /* Semantic aliases */
+  --text-heading:var(--ink-900);
+  --text-body:var(--ink-700);
+  --text-muted:var(--ink-400);
+  --text-on-dark:var(--white);
+  --text-on-dark-muted:rgba(255,255,255,.62);
+  --text-link:var(--blue-500);
+
+  --surface-page:linear-gradient(150deg,#EAF1FA 0%,#F5F9FD 46%,#EEF3FA 100%);
+  --surface-page-flat:#EFF4FA;
+  --surface-card:var(--white);
+  --surface-sunken:var(--grey-100);
+  --surface-panel:var(--navy-800);
+  --surface-tint:var(--blue-50);
+  --surface-glass:rgba(255,255,255,.62);
+
+  --border-subtle:var(--grey-300);
+  --border-strong:var(--grey-400);
+  --border-dashed:var(--grey-300);
+  --border-on-dark:rgba(255,255,255,.14);
+
+  --action-primary:var(--blue-500);
+  --action-primary-hover:var(--blue-600);
+  --action-primary-press:var(--blue-700);
+  --action-solid:var(--navy-800);
+  --action-solid-hover:var(--navy-900);
+  --focus-ring:0 0 0 3px rgba(22,104,227,.28);
+}

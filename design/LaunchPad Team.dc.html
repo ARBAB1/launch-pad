@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/colors.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/typography.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/radius.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/motion.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/tokens/base.css">
+<link rel="stylesheet" href="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/styles.css">
+<script src="https://unpkg.com/lucide@0.544.0/dist/umd/lucide.min.js"></script>
+<script src="_ds/launchpad-design-system-db117bb2-809b-452e-a786-a7d4809e11ee/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:#EEF3FA;font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+input,textarea{font-family:var(--font-sans)}
+a{color:var(--text-link);text-decoration:none}a:hover{color:var(--blue-600)}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:linear-gradient(150deg,#EAF1FA 0%,#F5F9FD 46%,#EEF3FA 100%);color:#14213A;font-size:13px">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px;background:#143260;color:#fff;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="background:#fff;border-radius:999px;padding:8px 13px;display:flex;align-items:center">
+        <img src="assets/logo.png" alt="Launch Pad" style="height:22px;width:auto;display:block" />
+      </div>
+      <div style="font:600 12px/1.2 var(--font-brand);color:rgba(255,255,255,.6);white-space:nowrap">Team</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font:400 11px/1.2 var(--font-brand);color:rgba(255,255,255,.55);white-space:nowrap">Signed in</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
+        <sc-for list="{{ accounts }}" as="r" hint-placeholder-count="5">
+          <div onClick="{{ r.pick }}" style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:500;line-height:1.2;white-space:nowrap;padding:6px 11px 6px 7px;border-radius:999px;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }}">
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Avatar" name="{{ r.name }}" size="{{ 22 }}" ring="{{ false }}" hint-size="22px,22px"></x-import>{{ r.name }}{{ r.detail }}
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ noRole }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;justify-content:center;padding:70px 24px">
+      <div style="width:520px">
+        <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" hint-size="520px,260px">
+          <div style="font:600 13px/1.2 var(--font-brand);color:var(--danger-500)">No role assigned</div>
+          <div style="font:300 30px/1.15 var(--font-display);letter-spacing:-.03em;margin-top:12px">{{ deniedEmail }}</div>
+          <div style="font:400 12.5px/1.7 var(--font-brand);color:rgba(20,33,58,.65);margin-top:12px">This account signed in successfully but has no role, so there is nothing to show. A role decides which clients, projects and deliverables you can see.</div>
+          <div style="font:400 12px/1.7 var(--font-brand);color:rgba(20,33,58,.5);margin-top:10px">Ask Abdul Ahad or Hamza to set your role to SEO, social media, design or development. You will land on your own queue the next time you sign in.</div>
+          <div style="display:flex;gap:8px;margin-top:18px">
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="primary" size="md" hint-size="auto,40px">Request a role</x-import>
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="secondary" size="md" hint-size="auto,40px">Sign out</x-import>
+          </div>
+        </x-import>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasRole }}" hint-placeholder-val="{{ true }}">
+  <div>
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 24px 14px">
+    <div>
+      <div style="font:300 34px/1.05 var(--font-display);letter-spacing:-.03em">{{ greeting }}</div>
+      <div style="font:400 12px/1.6 var(--font-brand);color:rgba(20,33,58,.6);margin-top:6px;max-width:560px">{{ dayline }}</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <sc-for list="{{ figures }}" as="fg" hint-placeholder-count="3">
+        <div style="min-width:118px;display:flex;flex-direction:column">
+        <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" hint-size="118px,88px">
+          <x-import component-from-global-scope="CrextioDesignSystem_db117b.StatFigure" value="{{ fg.value }}" label="{{ fg.label }}" size="{{ 34 }}" hint-size="auto,56px"></x-import>
+        </x-import>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:0 24px 4px">
+    <x-import component-from-global-scope="CrextioDesignSystem_db117b.PillTabs" items="{{ tabItems }}" value="{{ tab }}" onChange="{{ onTab }}" hint-size="380px,40px"></x-import>
+  </div>
+
+  <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+  <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:14px;padding:16px 24px 24px;align-items:start">
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" padding="0" style="overflow:hidden" hint-size="100%,220px">
+        <div style="padding:13px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+          <div style="font:600 12.5px/1.2 var(--font-brand)">Assigned to you today</div>
+          <div style="font:400 10.5px/1.2 var(--font-brand);color:rgba(20,33,58,.45)">{{ queueNote }}</div>
+        </div>
+        <sc-for list="{{ queue }}" as="q" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:22px 1fr auto auto;gap:11px;padding:11px 16px;border-top:1px dashed #E4EBF5;align-items:center">
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Checkbox" checked="{{ q.done }}" onChange="{{ q.toggle }}" size="{{ 18 }}" hint-size="18px,18px"></x-import>
+            <div>
+              <div style="font:500 12.5px/1.35 var(--font-brand);text-decoration:{{ q.strike }};color:{{ q.textColor }}">{{ q.what }}</div>
+              <div style="font:400 10.5px/1.35 var(--font-brand);color:rgba(20,33,58,.45);margin-top:3px">{{ q.client }} · {{ q.month }} · {{ q.note }}</div>
+            </div>
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Badge" tone="{{ q.dueTone }}" hint-size="auto,24px">{{ q.due }}</x-import>
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="secondary" size="sm" onClick="{{ q.log }}" hint-size="auto,32px">Log work</x-import>
+          </div>
+        </sc-for>
+        <div style="padding:11px 16px;border-top:1px solid #E4EBF5;background:#F7FAFD;font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">Ticking an item tells the office it is done. Logging work records what you actually produced — that is what goes into the client report.</div>
+      </x-import>
+
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" padding="0" style="overflow:hidden" hint-size="100%,220px">
+        <div style="padding:13px 16px;font:600 12.5px/1.2 var(--font-brand)">This week</div>
+        <div style="display:grid;grid-template-columns:1.9fr 1fr .8fr .8fr;padding:8px 16px;background:#F2F6FC;border-top:1px solid #E4EBF5;border-bottom:1px solid #E4EBF5;font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">
+          <div>Deliverable</div><div>Client</div><div>Due</div><div>State</div>
+        </div>
+        <sc-for list="{{ week }}" as="w" hint-placeholder-count="5">
+          <div onClick="{{ w.toggle }}" style="display:grid;grid-template-columns:1.9fr 1fr .8fr .8fr;padding:11px 16px;border-bottom:1px dashed #E4EBF5;align-items:center;gap:8px;cursor:pointer">
+            <div style="font:500 12px/1.35 var(--font-brand);text-decoration:{{ w.strike }};color:{{ w.textColor }}">{{ w.what }}</div>
+            <div style="font:400 11px/1.3 var(--font-brand);color:rgba(20,33,58,.6)">{{ w.client }}</div>
+            <div style="font:600 11px/1.3 var(--font-brand);color:{{ w.dueColor }}">{{ w.due }}</div>
+            <div style="justify-self:start"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Badge" tone="{{ w.tone }}" hint-size="auto,24px">{{ w.state }}</x-import></div>
+          </div>
+        </sc-for>
+      </x-import>
+
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" padding="0" style="overflow:hidden" hint-size="100%,220px">
+        <div style="padding:13px 16px;display:flex;align-items:baseline;justify-content:space-between">
+          <div style="font:600 12.5px/1.2 var(--font-brand)">Work you logged</div>
+          <div style="font:400 10.5px/1.2 var(--font-brand);color:rgba(20,33,58,.45)">{{ logNote }}</div>
+        </div>
+        <sc-for list="{{ logRows }}" as="l" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:1.6fr 1fr .7fr;padding:10px 16px;border-top:1px dashed #E4EBF5;align-items:center;gap:8px">
+            <div style="font:500 12px/1.35 var(--font-brand)">{{ l.what }}</div>
+            <div style="font:400 11px/1.3 var(--font-brand);color:rgba(20,33,58,.6)">{{ l.client }}</div>
+            <div style="font:400 10.5px/1.3 var(--font-sans);color:rgba(20,33,58,.45)">{{ l.when }}</div>
+          </div>
+        </sc-for>
+      </x-import>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" padding="0" style="overflow:hidden" hint-size="100%,220px">
+        <div style="padding:13px 16px;font:600 12.5px/1.2 var(--font-brand)">Your clients</div>
+        <sc-for list="{{ clients }}" as="c" hint-placeholder-count="4">
+          <div style="padding:12px 16px;border-top:1px dashed #E4EBF5">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+              <div style="font:600 12.5px/1.3 var(--font-brand)">{{ c.name }}</div>
+              <x-import component-from-global-scope="CrextioDesignSystem_db117b.Badge" tone="tint" hint-size="auto,24px">{{ c.month }}</x-import>
+            </div>
+            <div style="font:400 11px/1.4 var(--font-brand);color:rgba(20,33,58,.55);margin-top:4px">{{ c.next }}</div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:8px">
+              <div style="flex:1"><x-import component-from-global-scope="CrextioDesignSystem_db117b.SegmentedProgress" segments="{{ c.segments }}" height="{{ 10 }}" gap="{{ 4 }}" hint-size="100%,10px"></x-import></div>
+              <div style="font:600 10px/1 var(--font-sans);color:rgba(20,33,58,.5);white-space:nowrap">{{ c.count }}</div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="padding:11px 16px;border-top:1px solid #E4EBF5;background:#F7FAFD;font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">You only see the clients you are on, and only the work assigned to you. Pricing, contracts and sales stay with the office.</div>
+      </x-import>
+
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" tone="panel" hint-size="100%,200px">
+        <div style="font:600 12px/1.2 var(--font-brand)">What is blocking you</div>
+        <sc-for list="{{ waiting }}" as="w" hint-placeholder-count="2">
+          <div style="margin-top:10px;padding:10px 11px;border-radius:20px;background:rgba(255,255,255,.09)">
+            <div style="font:600 11.5px/1.35 var(--font-brand)">{{ w.title }}</div>
+            <div style="font:400 10.5px/1.45 var(--font-brand);color:rgba(255,255,255,.66);margin-top:3px">{{ w.body }}</div>
+          </div>
+        </sc-for>
+        <div style="font:400 10.5px/1.5 var(--font-brand);color:rgba(255,255,255,.5);margin-top:11px">Raise anything here and it lands on Hamza's queue, not in a chat thread.</div>
+      </x-import>
+
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" hint-size="100%,180px">
+        <div style="font:600 12.5px/1.2 var(--font-brand)">Your month</div>
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:9px">
+            <div style="font:400 11.5px/1.4 var(--font-brand);color:rgba(20,33,58,.6)">{{ st.label }}</div>
+            <div style="font:600 12px/1 var(--font-sans)">{{ st.value }}</div>
+          </div>
+        </sc-for>
+        <div style="font:400 10.5px/1.5 var(--font-brand);color:rgba(20,33,58,.45);margin-top:11px">{{ statsNote }}</div>
+      </x-import>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px 24px 24px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start">
+      <sc-for list="{{ projects }}" as="pr" hint-placeholder-count="4">
+        <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" hint-size="100%,220px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+            <div style="font:600 13px/1.3 var(--font-brand)">{{ pr.name }}</div>
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Badge" tone="tint" hint-size="auto,24px">{{ pr.month }}</x-import>
+          </div>
+          <div style="font:400 11.5px/1.5 var(--font-brand);color:rgba(20,33,58,.6);margin-top:5px">{{ pr.scope }}</div>
+          <div onClick="{{ pr.open }}" style="font:600 10.5px/1.2 var(--font-brand);color:var(--blue-600);cursor:pointer;margin-top:7px">Open project ›</div>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:10px">
+            <div style="flex:1"><x-import component-from-global-scope="CrextioDesignSystem_db117b.SegmentedProgress" segments="{{ pr.segments }}" height="{{ 10 }}" gap="{{ 4 }}" hint-size="100%,10px"></x-import></div>
+            <div style="font:600 10px/1 var(--font-sans);color:rgba(20,33,58,.5);white-space:nowrap">{{ pr.count }}</div>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px">
+            <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">Timeline</div>
+            <div style="font:400 10px/1.3 var(--font-brand);color:rgba(20,33,58,.45)">{{ pr.phase }}</div>
+          </div>
+          <sc-for list="{{ pr.steps }}" as="stp" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px dashed #E4EBF5">
+              <span style="flex:none;display:flex;color:{{ stp.iconColor }}"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Icon" name="{{ stp.icon }}" size="{{ 15 }}" hint-size="15px,15px"></x-import></span>
+              <div style="flex:1;font:400 11.5px/1.35 var(--font-brand);color:{{ stp.fg }}">{{ stp.label }}</div>
+              <div style="font:600 10px/1 var(--font-sans);color:{{ stp.whenColor }};white-space:nowrap">{{ stp.when }}</div>
+            </div>
+          </sc-for>
+          <div style="font:400 10.5px/1.5 var(--font-brand);color:rgba(20,33,58,.45);margin-top:10px">{{ pr.lockNote }}</div>
+
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45);margin-top:14px">Files you sent to the office</div>
+          <sc-for list="{{ pr.files }}" as="fl" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px dashed #E4EBF5">
+              <span style="flex:none;display:flex;color:var(--blue-600)"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Icon" name="{{ fl.icon }}" size="{{ 15 }}" hint-size="15px,15px"></x-import></span>
+              <div style="flex:1;font:500 11.5px/1.35 var(--font-brand)">{{ fl.name }}</div>
+              <div style="font:400 10px/1.3 var(--font-sans);color:rgba(20,33,58,.45);white-space:nowrap">{{ fl.meta }}</div>
+            </div>
+          </sc-for>
+          <div onClick="{{ pr.openUpload }}" style="margin-top:10px;border:1px dashed rgba(20,33,58,.25);border-radius:20px;padding:14px;text-align:center;cursor:pointer">
+            <div style="font:600 11.5px/1.35 var(--font-brand)">Add a file</div>
+            <div style="font:400 10.5px/1.45 var(--font-brand);color:rgba(20,33,58,.5);margin-top:3px">Backlink sheet, content doc, activity report, monthly report</div>
+          </div>
+        </x-import>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px 24px 24px">
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" padding="0" style="overflow:hidden" hint-size="100%,300px">
+        <div style="display:grid;grid-template-columns:1.4fr .7fr 1.6fr 1fr;padding:9px 16px;background:#F2F6FC;border-bottom:1px solid #E4EBF5;font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">
+          <div>Client</div><div>Month</div><div>What is next for you</div><div>Your progress</div>
+        </div>
+        <sc-for list="{{ clientRowsView }}" as="cr" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:1.4fr .7fr 1.6fr 1fr;padding:12px 16px;border-bottom:1px dashed #E4EBF5;align-items:center;gap:10px">
+            <div style="font:600 12.5px/1.25 var(--font-brand)">{{ cr.name }}</div>
+            <div style="font:400 11.5px/1.3 var(--font-brand);color:rgba(20,33,58,.6)">{{ cr.month }}</div>
+            <div style="font:400 11.5px/1.4 var(--font-brand);color:rgba(20,33,58,.65)">{{ cr.next }}</div>
+            <div style="display:flex;align-items:center;gap:9px">
+              <div style="flex:1"><x-import component-from-global-scope="CrextioDesignSystem_db117b.SegmentedProgress" segments="{{ cr.segments }}" height="{{ 10 }}" gap="{{ 4 }}" hint-size="100%,10px"></x-import></div>
+              <span style="font:600 10px/1 var(--font-sans);color:rgba(20,33,58,.5);white-space:nowrap">{{ cr.count }}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div style="padding:12px 16px;background:#F7FAFD;font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">Read only. Contacts, pricing and contracts sit with the office — if a client asks you about money, pass it to Hamza.</div>
+      </x-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDeliverables }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px 24px 24px">
+      <x-import component-from-global-scope="CrextioDesignSystem_db117b.Card" padding="0" style="overflow:hidden" hint-size="100%,360px">
+        <div style="display:grid;grid-template-columns:1.9fr 1fr .8fr .9fr 96px;padding:9px 16px;background:#F2F6FC;border-bottom:1px solid #E4EBF5;font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">
+          <div>Deliverable</div><div>Client</div><div>Deadline</div><div>State</div><div></div>
+        </div>
+        <sc-for list="{{ deliverables }}" as="dl" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:1.9fr 1fr .8fr .9fr 96px;padding:11px 16px;border-bottom:1px dashed #E4EBF5;align-items:center;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <x-import component-from-global-scope="CrextioDesignSystem_db117b.Checkbox" checked="{{ dl.done }}" onChange="{{ dl.toggle }}" size="{{ 18 }}" hint-size="18px,18px"></x-import>
+              <div style="font:500 12px/1.35 var(--font-brand);text-decoration:{{ dl.strike }};color:{{ dl.textColor }}">{{ dl.what }}</div>
+            </div>
+            <div style="font:400 11px/1.3 var(--font-brand);color:rgba(20,33,58,.6)">{{ dl.client }}</div>
+            <div>
+              <div style="font:600 11px/1.3 var(--font-brand);color:{{ dl.dueColor }}">{{ dl.due }}</div>
+              <div style="font:400 9.5px/1.3 var(--font-sans);color:rgba(20,33,58,.4);margin-top:2px">Set by {{ dl.setBy }}</div>
+            </div>
+            <div style="justify-self:start"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Badge" tone="{{ dl.tone }}" hint-size="auto,24px">{{ dl.state }}</x-import></div>
+            <div style="justify-self:end"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="secondary" size="sm" onClick="{{ dl.request }}" hint-size="auto,32px">Ask to move</x-import></div>
+          </div>
+        </sc-for>
+        <div style="padding:12px 16px;background:#F7FAFD;font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">You can tick work off and log what you produced. Deadlines are set by Abdul Ahad or Hamza — "Ask to move" sends them a request with your reason.</div>
+      </x-import>
+      <sc-if value="{{ requestSent }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:12px;padding:11px 14px;border-radius:999px;background:#EEF4FE;border:1px solid rgba(22,104,227,.18);font:500 11.5px/1.4 var(--font-brand);color:var(--blue-600)">{{ requestSent }}</div>
+      </sc-if>
+    </div>
+  </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ projDetailOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(10,20,38,.45);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:10;overflow:auto">
+      <div style="width:660px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(14,37,71,.28);overflow:hidden;margin-bottom:60px">
+        <div style="padding:15px 18px;border-bottom:1px solid #E4EBF5;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font:600 14px/1.25 var(--font-brand)">{{ proj.name }}</div>
+            <div style="font:400 11px/1.45 var(--font-brand);color:rgba(20,33,58,.55);margin-top:3px">{{ proj.month }} · {{ proj.phase }}</div>
+          </div>
+          <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="ghost" size="sm" onClick="{{ closeProj }}" hint-size="auto,32px">Close</x-import>
+        </div>
+        <div style="padding:14px 18px 6px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">Where the month is</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:9px">
+            <div style="flex:1"><x-import component-from-global-scope="CrextioDesignSystem_db117b.SegmentedProgress" segments="{{ proj.segments }}" height="{{ 12 }}" gap="{{ 4 }}" hint-size="100%,12px"></x-import></div>
+            <div style="font:600 11px/1 var(--font-sans);color:rgba(20,33,58,.5);white-space:nowrap">{{ proj.count }}</div>
+          </div>
+        </div>
+        <div style="padding:12px 18px 4px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">Your steps this month</div>
+          <sc-for list="{{ proj.steps }}" as="ps" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed #E4EBF5">
+              <span style="flex:none;display:flex;color:{{ ps.iconColor }}"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Icon" name="{{ ps.icon }}" size="{{ 16 }}" hint-size="16px,16px"></x-import></span>
+              <div style="flex:1;font:500 12px/1.35 var(--font-brand);color:{{ ps.fg }}">{{ ps.label }}</div>
+              <div style="font:600 10px/1 var(--font-sans);color:{{ ps.whenColor }};white-space:nowrap">{{ ps.when }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding:12px 18px 4px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">Files you sent</div>
+          <sc-for list="{{ proj.files }}" as="pf" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px dashed #E4EBF5">
+              <span style="flex:none;display:flex;color:var(--blue-600)"><x-import component-from-global-scope="CrextioDesignSystem_db117b.Icon" name="{{ pf.icon }}" size="{{ 15 }}" hint-size="15px,15px"></x-import></span>
+              <div style="flex:1;font:500 11.5px/1.35 var(--font-brand)">{{ pf.name }}</div>
+              <div style="font:400 10px/1.3 var(--font-sans);color:rgba(20,33,58,.45);white-space:nowrap">{{ pf.meta }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding:14px 18px;margin-top:10px;border-top:1px solid #E4EBF5;background:#F7FAFD;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div style="font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">{{ proj.lockNote }}</div>
+          <div style="display:flex;gap:6px">
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="secondary" size="md" onClick="{{ proj.openUpload }}" hint-size="auto,40px">Add a file</x-import>
+            <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="primary" size="md" onClick="{{ proj.logWork }}" hint-size="auto,40px">Log work</x-import>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ uploadOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(10,20,38,.45);display:flex;align-items:flex-start;justify-content:center;padding-top:90px;z-index:10">
+      <div style="width:540px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(14,37,71,.28);overflow:hidden">
+        <div style="padding:15px 18px;border-bottom:1px solid #E4EBF5;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font:600 14px/1.2 var(--font-brand)">Add a file to the project</div>
+            <div style="font:400 11px/1.45 var(--font-brand);color:rgba(20,33,58,.55);margin-top:3px">{{ uploadTarget }}</div>
+          </div>
+          <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="ghost" size="sm" onClick="{{ closeUpload }}" hint-size="auto,32px">Close</x-import>
+        </div>
+        <div style="padding:14px 18px 4px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">What kind of file</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+            <sc-for list="{{ fileKinds }}" as="fk" hint-placeholder-count="5">
+              <x-import component-from-global-scope="CrextioDesignSystem_db117b.Chip" selected="{{ fk.on }}" onClick="{{ fk.pick }}" hint-size="auto,30px">{{ fk.label }}</x-import>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:14px 18px 4px">
+          <div onClick="{{ fakeDrop }}" style="border:1px dashed rgba(20,33,58,.25);border-radius:20px;padding:22px;text-align:center;cursor:pointer;background:#F7FAFD">
+            <div style="font:600 12.5px/1.35 var(--font-brand)">Drop the file here, or click to choose</div>
+            <div style="font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.5);margin-top:4px">{{ dropNote }}</div>
+          </div>
+        </div>
+        <div style="padding:12px 18px 4px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">Note for the office</div>
+          <input value="{{ uploadNote }}" onChange="{{ onUploadNote }}" onInput="{{ onUploadNote }}" placeholder="e.g. 20 links, all DA 30+, live and indexed" style="width:100%;box-sizing:border-box;margin-top:8px;font:400 12.5px/1.3 var(--font-brand);padding:9px 13px;border:1px solid #E4EBF5;border-radius:999px;background:#F7FAFD;color:#14213A;outline:none" />
+        </div>
+        <div style="padding:14px 18px;margin-top:10px;border-top:1px solid #E4EBF5;background:#F7FAFD;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div style="font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">The office attaches this to the client's month and to the report. You cannot delete a file once it is sent.</div>
+          <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="primary" size="md" onClick="{{ saveUpload }}" hint-size="auto,40px">Send file</x-import>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ logOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;background:rgba(10,20,38,.45);display:flex;align-items:flex-start;justify-content:center;padding-top:90px;z-index:10">
+      <div style="width:520px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(14,37,71,.28);overflow:hidden">
+        <div style="padding:15px 18px;border-bottom:1px solid #E4EBF5;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div>
+            <div style="font:600 14px/1.2 var(--font-brand)">Log the work you did</div>
+            <div style="font:400 11px/1.45 var(--font-brand);color:rgba(20,33,58,.55);margin-top:3px">{{ logTarget }}</div>
+          </div>
+          <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="ghost" size="sm" onClick="{{ closeLog }}" hint-size="auto,32px">Close</x-import>
+        </div>
+        <div style="padding:14px 18px 4px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">What did you produce</div>
+          <input value="{{ logDraft }}" onChange="{{ onLogDraft }}" onInput="{{ onLogDraft }}" onKeyDown="{{ onLogKey }}" placeholder="{{ logPlaceholder }}" style="width:100%;box-sizing:border-box;margin-top:8px;font:400 13px/1.3 var(--font-brand);padding:10px 13px;border:1px solid #E4EBF5;border-radius:999px;background:#F7FAFD;color:#14213A;outline:none" />
+        </div>
+        <div style="padding:12px 18px 4px">
+          <div style="font:600 11px/1.25 var(--font-brand);color:rgba(20,33,58,.45)">Quick entries for your role</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+            <sc-for list="{{ logPresets }}" as="p" hint-placeholder-count="4">
+              <x-import component-from-global-scope="CrextioDesignSystem_db117b.Chip" onClick="{{ p.pick }}" hint-size="auto,30px">{{ p.label }}</x-import>
+            </sc-for>
+          </div>
+        </div>
+        <div style="padding:14px 18px;margin-top:10px;border-top:1px solid #E4EBF5;background:#F7FAFD;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div style="font:400 11px/1.5 var(--font-brand);color:rgba(20,33,58,.55)">This appears in the client's activity sheet and in the monthly report the office sends.</div>
+          <x-import component-from-global-scope="CrextioDesignSystem_db117b.Button" variant="primary" size="md" onClick="{{ saveLog }}" hint-size="auto,40px">Save entry</x-import>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1024}}">
+const PEOPLE = [
+  {
+    id: 'seo', name: 'Ahmed', role: 'SEO', initials: 'AH', color: 'var(--blue-500)',
+    dayline: 'Four things are yours today. Two of them are gated on a client reply, so start with the audit.',
+    queue: [
+      { what: 'Build 6 backlinks — batch 3', client: 'Meridian Dental', month: 'Month 3', note: 'Committed in standup', due: 'Today', tone: 'now' },
+      { what: 'Send keyword list', client: "Tazla's Aesthetics", month: 'Month 1', note: '24 h from questionnaire', due: 'In 6 h', tone: 'now' },
+      { what: 'On-page fixes — 8 pages', client: 'iFix Deep Computer', month: 'Month 2', note: 'From the audit', due: 'Tomorrow', tone: 'plain' },
+      { what: 'Website audit write-up', client: 'Sea Sea Marine', month: 'Month 1', note: '48 h from keyword approval', due: '2d late', tone: 'late' }
+    ],
+    week: [
+      { what: 'Backlink cycle 1 — 20 links', client: 'Vian Diamonds', due: 'Fri 15 Aug', state: 'In progress' },
+      { what: 'Keyword map approval chase', client: 'Legacy Wear', due: 'Wed 13 Aug', state: 'Waiting on client' },
+      { what: 'GBP posts — 4', client: 'iFix Deep Computer', due: 'Thu 14 Aug', state: 'Not started' },
+      { what: 'Technical audit', client: 'Sea Sea Marine', due: 'Mon 11 Aug', state: 'Late' },
+      { what: 'Month 3 report data pull', client: 'Meridian Dental', due: 'Fri 15 Aug', state: 'Not started' }
+    ],
+    clients: [
+      { name: 'Meridian Dental', month: 'Month 3', next: 'Report data due Friday', done: 14, total: 20 },
+      { name: 'Vian Diamonds', month: 'Month 2', next: 'Backlink cycle 1 · 18 of 40', done: 18, total: 40 },
+      { name: 'iFix Deep Computer', month: 'Month 2', next: 'On-page fixes on 8 pages', done: 11, total: 20 },
+      { name: "Tazla's Aesthetics", month: 'Month 1', next: 'Keywords out in 6 hours', done: 2, total: 16 },
+      { name: 'Sea Sea Marine', month: 'Month 1', next: 'Audit is 2 days late', done: 4, total: 18 }
+    ],
+    logs: [
+      { what: '4 backlinks built — DA 32-48', client: 'Meridian Dental', when: '09:41' },
+      { what: 'Title and meta rewrites — 6 pages', client: 'iFix Deep Computer', when: 'Yesterday' },
+      { what: 'Keyword research — 120 terms shortlisted to 20', client: 'Legacy Wear', when: '8 Aug' }
+    ],
+    presets: ['Backlinks built', 'On-page fixes', 'Blog posted', 'GBP post', 'Audit section done', 'Keyword research'],
+    placeholder: 'e.g. 6 backlinks built, DA 30+',
+    waiting: [
+      { title: 'Keyword approval — Sea Sea Marine', body: 'Sent 4 days ago. The audit cannot be written until this comes back.' },
+      { title: 'CMS access — Legacy Wear', body: 'Asked Hamza on Friday. Blogs cannot go live without it.' }
+    ],
+    stats: [{ label: 'Delivered this month', value: '38' }, { label: 'On time', value: '82%' }, { label: 'Average turnaround', value: '1.6 days' }, { label: 'Currently late', value: '1' }]
+  },
+  {
+    id: 'social', name: 'Mohib', role: 'Social media', initials: 'MO', color: 'var(--warning-500)',
+    dayline: 'Two calendars need approving before you can schedule. Everything else is yours to post.',
+    queue: [
+      { what: 'Schedule 12 posts — 12 to 25 Aug', client: 'Aster & Vine', month: 'Month 1', note: 'Calendar approved', due: 'Today', tone: 'now' },
+      { what: 'Draft September grid', client: 'Vian Diamonds', month: 'Month 2', note: '9 posts, 3 reels', due: 'Tomorrow', tone: 'plain' },
+      { what: 'Send calendar for approval', client: 'Sea Sea Marine', month: 'Month 1', note: 'First month calendar', due: 'In 24 h', tone: 'now' },
+      { what: 'Reply to comments — week 32', client: 'Volt Fitness', month: 'Month 8', note: 'Daily engagement pass', due: 'Today', tone: 'plain' }
+    ],
+    week: [
+      { what: '12 posts scheduled', client: 'Aster & Vine', due: 'Mon 11 Aug', state: 'In progress' },
+      { what: 'September grid draft', client: 'Vian Diamonds', due: 'Tue 12 Aug', state: 'Not started' },
+      { what: 'Calendar approval', client: 'Sea Sea Marine', due: 'Wed 13 Aug', state: 'Waiting on client' },
+      { what: '3 reels edited', client: 'Legacy Wear', due: 'Thu 14 Aug', state: 'Not started' },
+      { what: 'Engagement report data', client: 'Volt Fitness', due: 'Fri 15 Aug', state: 'Not started' }
+    ],
+    clients: [
+      { name: 'Aster & Vine', month: 'Month 1', next: '12 posts to schedule today', done: 9, total: 24 },
+      { name: 'Vian Diamonds', month: 'Month 2', next: 'September grid due tomorrow', done: 14, total: 30 },
+      { name: 'Sea Sea Marine', month: 'Month 1', next: 'Calendar out for approval', done: 9, total: 24 },
+      { name: 'Legacy Wear', month: 'Month 1', next: '3 reels to edit', done: 5, total: 18 },
+      { name: 'Volt Fitness', month: 'Month 8', next: 'Daily engagement pass', done: 22, total: 28 }
+    ],
+    logs: [
+      { what: '9 posts scheduled — week 32 and 33', client: 'Vian Diamonds', when: '10:12' },
+      { what: '2 reels edited and published', client: 'Volt Fitness', when: 'Yesterday' },
+      { what: 'August calendar approved by client', client: 'Aster & Vine', when: '8 Aug' }
+    ],
+    presets: ['Posts scheduled', 'Reel edited', 'Calendar sent', 'Engagement pass', 'Story set posted'],
+    placeholder: 'e.g. 9 posts scheduled for weeks 32-33',
+    waiting: [
+      { title: 'Calendar approval — Sea Sea Marine', body: 'With the client since Friday. Nothing can be scheduled until it is back.' },
+      { title: 'Product photos — Legacy Wear', body: 'Reels are on hold. Umaid has the brief.' }
+    ],
+    stats: [{ label: 'Delivered this month', value: '46' }, { label: 'On time', value: '91%' }, { label: 'Average turnaround', value: '0.9 days' }, { label: 'Currently late', value: '0' }]
+  },
+  {
+    id: 'design', name: 'Umaid', role: 'Design', initials: 'UM', color: 'var(--navy-600)',
+    dayline: 'Round 3 on Northgate is the one holding a client up. Start there.',
+    queue: [
+      { what: 'Logo round 3 — 2 directions', client: 'Northgate Law', month: 'Month 1', note: 'Client notes attached', due: 'Today', tone: 'now' },
+      { what: 'Brand mark concepts', client: 'Sana Skincare', month: 'Month 1', note: 'Moodboard approved', due: 'Tomorrow', tone: 'plain' },
+      { what: 'Social templates — 6', client: 'Legacy Wear', month: 'Month 1', note: 'For Mohib to fill', due: 'Wed 13 Aug', tone: 'plain' },
+      { what: 'Homepage visual — desktop', client: 'Copperline Roofing', month: 'Month 2', note: 'Proof is with the client', due: 'Waiting', tone: 'plain' }
+    ],
+    week: [
+      { what: 'Logo round 3', client: 'Northgate Law', due: 'Mon 11 Aug', state: 'In progress' },
+      { what: 'Brand mark concepts', client: 'Sana Skincare', due: 'Tue 12 Aug', state: 'Not started' },
+      { what: '6 social templates', client: 'Legacy Wear', due: 'Wed 13 Aug', state: 'Not started' },
+      { what: 'Inner page visuals — 4', client: 'Copperline Roofing', due: 'Fri 15 Aug', state: 'Waiting on client' },
+      { what: 'Brand sheet export', client: 'Northgate Law', due: 'Fri 15 Aug', state: 'Not started' }
+    ],
+    clients: [
+      { name: 'Northgate Law', month: 'Month 1', next: 'Round 3 due today', done: 6, total: 12 },
+      { name: 'Sana Skincare', month: 'Month 1', next: 'Concepts due tomorrow', done: 2, total: 10 },
+      { name: 'Legacy Wear', month: 'Month 1', next: '6 templates for social', done: 1, total: 8 },
+      { name: 'Copperline Roofing', month: 'Month 2', next: 'Proof approval pending', done: 6, total: 14 }
+    ],
+    logs: [
+      { what: 'Logo round 2 sent — 3 directions', client: 'Northgate Law', when: 'Yesterday' },
+      { what: 'Moodboard approved', client: 'Sana Skincare', when: '8 Aug' },
+      { what: 'Homepage proof exported', client: 'Copperline Roofing', when: '6 Aug' }
+    ],
+    presets: ['Round sent', 'Concepts delivered', 'Templates built', 'Assets exported', 'Revisions applied'],
+    placeholder: 'e.g. Round 3 sent, 2 directions',
+    waiting: [
+      { title: 'Proof sign-off — Copperline', body: '12 days with the client. Inner pages cannot start.' },
+      { title: 'Brand notes — Legacy Wear', body: 'Need the tone reference before templates.' }
+    ],
+    stats: [{ label: 'Delivered this month', value: '17' }, { label: 'On time', value: '88%' }, { label: 'Average turnaround', value: '2.1 days' }, { label: 'Currently late', value: '0' }]
+  },
+  {
+    id: 'dev', name: 'Taha', role: 'Development', initials: 'TA', color: 'var(--danger-500)',
+    dayline: 'The Kite QA pass is two days late and it is holding a handover. Clear it first.',
+    queue: [
+      { what: 'QA pass before handover', client: 'Kite & Co.', month: 'Month 3', note: 'Blocking the handover', due: '2d late', tone: 'late' },
+      { what: 'Landing page build — sections 4-7', client: 'Volt Fitness', month: 'One-off', note: 'Copy is in the brief', due: 'Today', tone: 'now' },
+      { what: 'Audit fixes — 12 technical items', client: 'Halcyon Dental', month: 'Month 1', note: 'From Ahmed’s audit', due: 'Thu 14 Aug', tone: 'plain' },
+      { what: 'Speed pass — images and caching', client: 'iFix Deep Computer', month: 'Month 2', note: 'Core Web Vitals failing', due: 'Fri 15 Aug', tone: 'plain' }
+    ],
+    week: [
+      { what: 'QA pass and fix list', client: 'Kite & Co.', due: 'Sat 9 Aug', state: 'Late' },
+      { what: 'Landing page sections 4-7', client: 'Volt Fitness', due: 'Mon 11 Aug', state: 'In progress' },
+      { what: '12 audit fixes', client: 'Halcyon Dental', due: 'Thu 14 Aug', state: 'Not started' },
+      { what: 'Speed and caching pass', client: 'iFix Deep Computer', due: 'Fri 15 Aug', state: 'Not started' },
+      { what: 'Inner pages build', client: 'Copperline Roofing', due: 'Fri 15 Aug', state: 'Waiting on client' }
+    ],
+    clients: [
+      { name: 'Kite & Co.', month: 'Month 3', next: 'QA pass is 2 days late', done: 11, total: 12 },
+      { name: 'Volt Fitness', month: 'One-off', next: 'Sections 4-7 today', done: 5, total: 9 },
+      { name: 'Halcyon Dental', month: 'Month 1', next: '12 audit fixes', done: 0, total: 12 },
+      { name: 'iFix Deep Computer', month: 'Month 2', next: 'Speed pass Friday', done: 7, total: 14 },
+      { name: 'Copperline Roofing', month: 'Month 2', next: 'On hold — proof approval', done: 6, total: 14 }
+    ],
+    logs: [
+      { what: 'QA pass finished — 9 issues found', client: 'Kite & Co.', when: '2 days ago' },
+      { what: 'Tracking installed and tested', client: 'Brightpath Movers', when: '7 Aug' },
+      { what: 'Sections 1-3 built', client: 'Volt Fitness', when: '6 Aug' }
+    ],
+    presets: ['Pages built', 'Fixes deployed', 'QA pass done', 'Tracking installed', 'Speed pass done'],
+    placeholder: 'e.g. 12 audit fixes deployed',
+    waiting: [
+      { title: 'Your review — Kite QA', body: 'The fix list has been with Abdul Ahad for 2 days.' },
+      { title: 'Proof approval — Copperline', body: 'Build cannot start until the client signs off.' }
+    ],
+    stats: [{ label: 'Delivered this month', value: '23' }, { label: 'On time', value: '74%' }, { label: 'Average turnaround', value: '2.4 days' }, { label: 'Currently late', value: '1' }]
+  }
+];
+
+const ACCOUNTS = [
+  { email: 'ahmed@skyhighdesigns.com', person: 0 },
+  { email: 'mohib@skyhighdesigns.com', person: 1 },
+  { email: 'umaid@skyhighdesigns.com', person: 2 },
+  { email: 'taha@skyhighdesigns.com', person: 3 },
+  { email: 'joe@skyhighdesigns.com', person: null, name: 'Joe', role: 'No role' }
+];
+
+const FILE_SEED = {
+  seo: [
+    { name: 'backlinks-jul-2026.xlsx', meta: 'Backlink sheet · 31 Jul', icon: 'table-2' },
+    { name: 'activity-sheet-jul.pdf', meta: 'Activity report · 31 Jul', icon: 'file-check-2' }
+  ],
+  social: [
+    { name: 'calendar-aug.xlsx', meta: 'Content · 5 Aug', icon: 'table-2' },
+    { name: 'engagement-jul.pdf', meta: 'Activity report · 31 Jul', icon: 'file-check-2' }
+  ],
+  design: [{ name: 'logo-round-2.pdf', meta: 'Content · 8 Aug', icon: 'file-text' }],
+  dev: [{ name: 'qa-fix-list.xlsx', meta: 'Activity report · 9 Aug', icon: 'table-2' }]
+};
+
+const RECUR_SETS = {
+  seo: [
+    { label: 'Backlinks — 20', when: 'By 20th' },
+    { label: 'Blogs — 4 posted', when: 'Weekly' },
+    { label: 'On-page fixes', when: 'By 15th' },
+    { label: 'Google Business posts — 4', when: 'Weekly' },
+    { label: 'Rank and traffic check', when: 'By 25th' },
+    { label: 'Activity sheet updated', when: 'Rolling' },
+    { label: 'Month report', when: 'Month end' }
+  ],
+  social: [
+    { label: 'Calendar approved', when: 'By 3rd' },
+    { label: '12 posts scheduled', when: 'By 8th' },
+    { label: 'Reels — 3', when: 'By 15th' },
+    { label: 'Engagement pass', when: 'Weekly' },
+    { label: 'Month report', when: 'Month end' }
+  ],
+  design: [
+    { label: 'Assets requested', when: 'Rolling' },
+    { label: 'Revisions applied', when: 'Rolling' },
+    { label: 'Brand sheet current', when: 'Month end' }
+  ],
+  dev: [
+    { label: 'Maintenance and updates', when: 'Weekly' },
+    { label: 'Backups verified', when: 'Weekly' },
+    { label: 'Speed and uptime check', when: 'By 20th' },
+    { label: 'Change requests done', when: 'Rolling' },
+    { label: 'Month report', when: 'Month end' }
+  ]
+};
+
+const STEP_SETS = {
+  seo: [
+    { label: 'Questionnaire in', when: '13 Aug' }, { label: 'Keywords sent', when: '14 Aug' },
+    { label: 'Keywords approved', when: '16 Aug' }, { label: 'Audit sent', when: '18 Aug' },
+    { label: 'Audit approved', when: '20 Aug' }, { label: 'Content live', when: '27 Aug' },
+    { label: 'Backlink cycle 1', when: '3 Sep' }, { label: 'Month report', when: '10 Sep' }
+  ],
+  social: [
+    { label: 'Account access', when: '13 Aug' }, { label: 'Pillars agreed', when: '15 Aug' },
+    { label: 'Calendar sent', when: '18 Aug' }, { label: 'Calendar approved', when: '20 Aug' },
+    { label: 'First 12 posts live', when: '25 Aug' }, { label: 'Engagement pass', when: 'Weekly' },
+    { label: 'Month report', when: '5 Sep' }
+  ],
+  design: [
+    { label: 'Brief in', when: '13 Aug' }, { label: 'Moodboard agreed', when: '15 Aug' },
+    { label: 'Round 1 sent', when: '19 Aug' }, { label: 'Round 2 sent', when: '22 Aug' },
+    { label: 'Final files out', when: '27 Aug' }
+  ],
+  dev: [
+    { label: 'Access and staging', when: '13 Aug' }, { label: 'Sitemap agreed', when: '15 Aug' },
+    { label: 'Build sections', when: '21 Aug' }, { label: 'QA pass', when: '28 Aug' },
+    { label: 'Fix list cleared', when: '2 Sep' }, { label: 'Handover', when: '5 Sep' }
+  ]
+};
+
+class Component extends DCLogic {
+  state = { who: 0, account: 0, tab: 'dash', done: {}, logOpen: false, logTarget: '', logDraft: '', extraLogs: {}, requestSent: '',
+    uploadOpen: false, uploadTarget: '', uploadKind: 'Backlink sheet', uploadNote: '', dropped: '', files: {}, projOpen: null };
+
+  person() { return PEOPLE[this.state.who]; }
+
+  toggle(key) {
+    this.setState(prev => {
+      const next = Object.assign({}, prev.done);
+      next[key] = !next[key];
+      return { done: next };
+    });
+  }
+
+  saveLog() {
+    const p = this.person();
+    const text = (this.state.logDraft || '').trim();
+    if (!text) { this.setState({ logOpen: false }); return; }
+    const entry = { what: text, client: this.state.logTarget.split(' · ')[1] || this.state.logTarget, when: 'Just now' };
+    this.setState(prev => ({
+      logOpen: false, logDraft: '',
+      extraLogs: Object.assign({}, prev.extraLogs, { [p.id]: (prev.extraLogs[p.id] || []).concat([entry]) })
+    }));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const p = this.person();
+    const accent = p.color;
+    const key = i => p.id + ':' + i;
+    const dueStyle = tone => tone === 'late'
+      ? { bg: '#FBE9E9', fg: 'var(--danger-500)' }
+      : tone === 'now' ? { bg: '#FDF2E0', fg: '#8A5A12' } : { bg: '#F2F6FC', fg: 'rgba(20,33,58,.6)' };
+    const stateStyle = st => st === 'Late'
+      ? { bg: 'var(--danger-500)', fg: '#fff' }
+      : st === 'Waiting on client' ? { bg: '#FDF2E0', fg: '#8A5A12' }
+      : st === 'In progress' ? { bg: '#EEF4FE', fg: 'var(--blue-600)' }
+      : { bg: '#F2F6FC', fg: 'rgba(20,33,58,.55)' };
+
+    const doneToday = p.queue.filter((q, i) => s.done[key(i)]).length;
+    const logs = (s.extraLogs[p.id] || []).slice().reverse().concat(p.logs);
+
+    const acct = ACCOUNTS[s.account];
+    const hasRole = acct.person !== null;
+    const steps = STEP_SETS[p.id] || STEP_SETS.seo;
+
+    return {
+      accent: accent,
+      hasRole: hasRole,
+      noRole: !hasRole,
+      deniedEmail: acct.email,
+      accounts: ACCOUNTS.map((a, i) => {
+        const who = a.person === null ? { name: a.name, role: a.role, color: 'var(--ink-500)' } : PEOPLE[a.person];
+        return {
+          name: who.name, role: who.role, initials: who.initials || 'NR', color: who.color,
+          detail: s.account === i ? ' · ' + who.role : '',
+          pick: () => this.setState(a.person === null ? { account: i } : { account: i, who: a.person, tab: 'dash' }),
+          bg: s.account === i ? 'rgba(255,255,255,.16)' : 'transparent',
+          fg: s.account === i ? '#ffffff' : 'rgba(255,255,255,.62)'
+        };
+      }),
+      tabs: [
+        { key: 'dash', label: 'My day' },
+        { key: 'projects', label: 'Projects' },
+        { key: 'clients', label: 'Clients' },
+        { key: 'deliverables', label: 'Deliverables' }
+      ].map(tb => ({
+        label: tb.label,
+        pick: () => this.setState({ tab: tb.key }),
+        weight: s.tab === tb.key ? 600 : 400,
+        fg: s.tab === tb.key ? '#14213A' : 'rgba(20,33,58,.55)',
+        bar: s.tab === tb.key ? accent : 'transparent'
+      })),
+      tab: s.tab,
+      tabItems: [
+        { value: 'dash', label: 'My day' },
+        { value: 'projects', label: 'Projects' },
+        { value: 'clients', label: 'Clients' },
+        { value: 'deliverables', label: 'Deliverables' }
+      ],
+      onTab: v => this.setState({ tab: v }),
+      isDash: s.tab === 'dash',
+      isProjects: s.tab === 'projects',
+      isClients: s.tab === 'clients',
+      isDeliverables: s.tab === 'deliverables',
+
+      projects: p.clients.map((c, ci) => {
+        const pct = Math.round((c.done / c.total) * 100);
+        const mNum = /month\s*(\d+)/i.test(c.month) ? Number(/month\s*(\d+)/i.exec(c.month)[1]) : 1;
+        const firstMonth = mNum <= 1;
+        const stepList = firstMonth ? steps : (RECUR_SETS[p.id] || RECUR_SETS.seo);
+        const cut = Math.max(1, Math.round((pct / 100) * stepList.length));
+        return {
+          name: c.name + ' — ' + p.role,
+          month: c.month,
+          scope: c.next,
+          phase: firstMonth ? 'Month one setup — runs once' : 'Monthly deliverables — repeats every month',
+          open: () => this.setState({ projOpen: ci }),
+          count: c.done + ' of ' + c.total,
+          segments: [{ value: pct, caption: pct + '%', color: pct >= 70 ? 'var(--success-500)' : pct >= 40 ? 'var(--blue-500)' : 'var(--warning-500)' }],
+          lockNote: 'Dates are set by Abdul Ahad or Hamza. You can move the work along, not the deadline.',
+          files: (s.files[p.id + ':' + ci] || FILE_SEED[p.id] || []).map(fl => ({ name: fl.name, meta: fl.meta, icon: fl.icon || 'file-text' })),
+          openUpload: () => this.setState({ uploadOpen: true, uploadTarget: c.name + ' — ' + c.month, uploadKey: p.id + ':' + ci, uploadNote: '', dropped: '' }),
+          steps: stepList.map((st, i) => ({
+            label: st.label,
+            when: st.when,
+            whenColor: i === cut ? accent : 'rgba(20,33,58,.45)',
+            icon: i < cut ? 'check-circle-2' : i === cut ? 'circle-dot' : 'circle',
+            iconColor: i < cut ? 'var(--success-500)' : i === cut ? accent : 'rgba(20,33,58,.25)',
+            fg: i <= cut ? '#14213A' : 'rgba(20,33,58,.45)'
+          }))
+        };
+      }),
+
+      clientRowsView: p.clients.map(c => {
+        const pct = Math.round((c.done / c.total) * 100);
+        return {
+          name: c.name, month: c.month, next: c.next,
+          count: c.done + ' of ' + c.total,
+          segments: [{ value: pct, caption: pct + '%', color: pct >= 70 ? 'var(--success-500)' : pct >= 40 ? 'var(--blue-500)' : 'var(--warning-500)' }]
+        };
+      }),
+
+      deliverables: p.queue.concat(p.week.map(w => ({ what: w.what, client: w.client, due: w.due, state: w.state, tone: /late/i.test(w.due) ? 'late' : 'plain' })))
+        .map((d, i) => {
+          const k = p.id + ':d' + i;
+          const done = !!s.done[k];
+          const st = done ? 'Done' : (d.state || 'Assigned');
+          return {
+            what: d.what, client: d.client, due: d.due, done: done,
+            setBy: i % 2 === 0 ? 'Hamza' : 'Abdul Ahad',
+            state: st,
+            tone: done ? 'success' : st === 'Late' || /late/i.test(d.due) ? 'danger' : st === 'Waiting on client' ? 'warning' : st === 'In progress' ? 'tint' : 'neutral',
+            dueColor: /late/i.test(d.due) ? 'var(--danger-500)' : 'rgba(20,33,58,.7)',
+            box: done ? 'var(--success-500)' : '#fff',
+            edge: done ? 'var(--success-500)' : 'rgba(20,33,58,.2)',
+            mark: done ? '✓' : '',
+            strike: done ? 'line-through' : 'none',
+            textColor: done ? 'rgba(20,33,58,.45)' : '#14213A',
+            toggle: () => this.toggle(k),
+            request: () => this.setState({ requestSent: 'Request sent to Hamza — ' + d.what + ' · ' + d.client + '. He decides, the deadline does not move until he does.' })
+          };
+        }),
+      requestSent: s.requestSent,
+      projDetailOpen: s.projOpen !== null,
+      closeProj: () => this.setState({ projOpen: null }),
+      proj: (() => {
+        const ci = s.projOpen === null ? 0 : s.projOpen;
+        const c = p.clients[ci] || p.clients[0];
+        const pct = Math.round((c.done / c.total) * 100);
+        const mNum = /month\s*(\d+)/i.test(c.month) ? Number(/month\s*(\d+)/i.exec(c.month)[1]) : 1;
+        const firstMonth = mNum <= 1;
+        const stepList = firstMonth ? steps : (RECUR_SETS[p.id] || RECUR_SETS.seo);
+        const cut = Math.max(1, Math.round((pct / 100) * stepList.length));
+        return {
+          name: c.name + ' — ' + p.role,
+          month: c.month,
+          phase: firstMonth ? 'Month one setup — runs once' : 'Monthly deliverables — repeats every month',
+          count: c.done + ' of ' + c.total,
+          segments: [{ value: pct, caption: pct + '%', color: pct >= 70 ? 'var(--success-500)' : pct >= 40 ? 'var(--blue-500)' : 'var(--warning-500)' }],
+          steps: stepList.map((st, i) => ({
+            label: st.label,
+            when: st.when,
+            whenColor: i === cut ? accent : 'rgba(20,33,58,.45)',
+            icon: i < cut ? 'check-circle-2' : i === cut ? 'circle-dot' : 'circle',
+            iconColor: i < cut ? 'var(--success-500)' : i === cut ? accent : 'rgba(20,33,58,.25)',
+            fg: i <= cut ? '#14213A' : 'rgba(20,33,58,.45)'
+          })),
+          files: (s.files[p.id + ':' + ci] || FILE_SEED[p.id] || []).map(fl => ({ name: fl.name, meta: fl.meta, icon: fl.icon || 'file-text' })),
+          lockNote: 'Deadlines are set by Abdul Ahad or Hamza. Ask to move one from the Deliverables tab.',
+          openUpload: () => this.setState({ uploadOpen: true, uploadTarget: c.name + ' — ' + c.month, uploadKey: p.id + ':' + ci, uploadNote: '', dropped: '' }),
+          logWork: () => this.setState({ logOpen: true, logTarget: c.name + ' — ' + c.month, logDraft: '' })
+        };
+      })(),
+      uploadOpen: s.uploadOpen,
+      uploadTarget: s.uploadTarget,
+      uploadNote: s.uploadNote,
+      dropNote: s.dropped || 'Sheets, docs, PDFs, CSV exports — up to 50 MB',
+      onUploadNote: e => this.setState({ uploadNote: e.target.value }),
+      closeUpload: () => this.setState({ uploadOpen: false }),
+      fakeDrop: () => this.setState({ dropped: (s.uploadKind === 'Backlink sheet' ? 'backlinks-aug-2026.xlsx' : s.uploadKind === 'Content' ? 'blog-drafts-aug.docx' : s.uploadKind === 'Activity report' ? 'activity-sheet-aug.pdf' : s.uploadKind === 'Monthly report' ? 'month-report-aug.pdf' : 'screens-and-proofs.zip') + ' · ready to send' }),
+      fileKinds: ['Backlink sheet', 'Content', 'Activity report', 'Monthly report', 'Other'].map(k => ({
+        label: k, on: s.uploadKind === k, pick: () => this.setState({ uploadKind: k, dropped: '' })
+      })),
+      saveUpload: () => {
+        const nm = (s.dropped || '').split(' · ')[0] || (s.uploadKind.toLowerCase().replace(/ /g, '-') + '.pdf');
+        const entry = { name: nm, meta: s.uploadKind + ' · sent just now', icon: s.uploadKind === 'Backlink sheet' ? 'table-2' : s.uploadKind === 'Content' ? 'file-text' : 'file-check-2' };
+        this.setState(prev => ({
+          uploadOpen: false, uploadNote: '', dropped: '',
+          files: Object.assign({}, prev.files, { [prev.uploadKey]: [entry].concat(prev.files[prev.uploadKey] || FILE_SEED[this.person().id] || []) }),
+          extraLogs: Object.assign({}, prev.extraLogs, { [this.person().id]: (prev.extraLogs[this.person().id] || []).concat([{ what: 'Sent ' + nm + (s.uploadNote ? ' — ' + s.uploadNote : ''), client: (s.uploadTarget || '').split(' — ')[0], when: 'Just now' }]) })
+        }));
+      },
+      figures: [
+        { value: String(doneToday), label: 'Done today' },
+        { value: p.stats[1].value, label: 'On time' },
+        { value: p.stats[3].value, label: 'Late' }
+      ],
+      roles: PEOPLE.map((x, i) => ({
+        name: x.name, role: x.role, initials: x.initials, color: x.color,
+        pick: () => this.setState({ who: i }),
+        bg: s.who === i ? 'rgba(255,255,255,.16)' : 'transparent',
+        fg: s.who === i ? '#ffffff' : 'rgba(255,255,255,.62)'
+      })),
+      greeting: 'Morning, ' + p.name,
+      dayline: p.dayline,
+      doneToday: String(doneToday),
+      onTime: p.stats[1].value,
+      lateCount: p.stats[3].value,
+      lateColor: p.stats[3].value === '0' ? 'inherit' : 'var(--danger-500)',
+      queueNote: doneToday + ' of ' + p.queue.length + ' ticked off',
+      queue: p.queue.map((q, i) => {
+        const done = !!s.done[key(i)];
+        const d = dueStyle(q.tone);
+        return {
+          what: q.what, client: q.client, month: q.month, note: q.note, due: q.due, done: done,
+          dueTone: done ? 'success' : q.tone === 'late' ? 'danger' : q.tone === 'now' ? 'warning' : 'neutral',
+          box: done ? 'var(--success-500)' : '#fff',
+          edge: done ? 'var(--success-500)' : 'rgba(20,33,58,.2)',
+          mark: done ? '✓' : '',
+          strike: done ? 'line-through' : 'none',
+          textColor: done ? 'rgba(20,33,58,.45)' : '#14213A',
+          toggle: () => this.toggle(key(i)),
+          log: () => this.setState({ logOpen: true, logTarget: q.what + ' · ' + q.client, logDraft: '' })
+        };
+      }),
+      week: p.week.map((w, i) => {
+        const k = p.id + ':w' + i;
+        const done = !!s.done[k];
+        const st = done ? 'Done' : w.state;
+        const ss = done ? { bg: 'var(--success-500)', fg: '#fff' } : stateStyle(w.state);
+        return {
+          what: w.what, client: w.client, due: w.due, state: st,
+          tone: done ? 'success' : w.state === 'Late' ? 'danger' : w.state === 'Waiting on client' ? 'warning' : w.state === 'In progress' ? 'tint' : 'neutral',
+          dueColor: /late/i.test(w.due) ? 'var(--danger-500)' : 'rgba(20,33,58,.6)',
+          strike: done ? 'line-through' : 'none',
+          textColor: done ? 'rgba(20,33,58,.45)' : '#14213A',
+          toggle: () => this.toggle(k)
+        };
+      }),
+      clients: p.clients.map(c => {
+        const pct = Math.round((c.done / c.total) * 100);
+        return {
+          name: c.name, month: c.month, next: c.next,
+          count: c.done + ' of ' + c.total,
+          segments: [{ value: pct, caption: pct + '%', color: pct >= 70 ? 'var(--success-500)' : pct >= 40 ? 'var(--blue-500)' : 'var(--warning-500)' }]
+        };
+      }),
+      logRows: logs,
+      logNote: logs.length + ' entries feed the client reports',
+      waiting: p.waiting,
+      stats: p.stats,
+      statsNote: 'The office sees the same figures. Nothing here is editable after it is logged.',
+      logOpen: s.logOpen,
+      logTarget: s.logTarget,
+      logDraft: s.logDraft,
+      logPlaceholder: p.placeholder,
+      onLogDraft: e => this.setState({ logDraft: e.target.value }),
+      onLogKey: e => { if (e.key === 'Enter') this.saveLog(); },
+      closeLog: () => this.setState({ logOpen: false }),
+      saveLog: () => this.saveLog(),
+      logPresets: p.presets.map(l => ({ label: l, pick: () => this.setState({ logDraft: l + ' — ' }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

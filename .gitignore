@@ -1,0 +1,15 @@
+# Never commit the API key.
+src/office/ai.local.js
+
+# The shared record is live data, not source.
+data/
+
+# Local key backup made by scripts/predeploy.sh
+.ai.key.backup
+
+# The signing secret and the password hashes, written by scripts/authtool.py
+.launchpad.auth
+
+# Firebase
+firebase/functions/node_modules/
+.firebase/

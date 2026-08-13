@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Launch Pad — auth parity</title>
+<!--
+  Runs tests/auth-vectors.json through the JavaScript implementation in
+  functions/_lib/. The Python twin is checked by scripts/authcheck.py against
+  the same file, so passing both is what proves a token minted on one host
+  verifies on another.
+
+  There is no node on this machine, and Workers' crypto is WebCrypto, so the
+  browser is the closest runtime to production available for this.
+
+      python3 server.py 8000   then open  http://127.0.0.1:8000/tests/parity.html
+-->
+<style>
+  body { font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 24px; }
+  .ok { color: #17a66b; } .bad { color: #d94a4a; font-weight: 700; }
+  h1 { font: 600 15px/1.4 system-ui; margin: 0 0 14px; }
+  #sum { margin-top: 14px; font-weight: 700; }
+</style>
+<h1>Auth parity — JavaScript against the Python vectors</h1>
+<pre id="out">running…</pre>
+<div id="sum"></div>
+
+<script type="module">
+import { mintToken, verifyToken, userKey } from '/functions/_lib/token.mjs';
+import { parseUsers, pbkdf2, verifyPassword } from '/functions/_lib/users.mjs';
+import { resolveCaps } from '/functions/_lib/policy.mjs';
+import { b64uDec, b64uEnc } from '/functions/_lib/http.mjs';
+
+const out = document.getElementById('out');
+const lines = [];
+let pass = 0, fail = 0;
+
+function check(name, got, want) {
+  const same = JSON.stringify(got) === JSON.stringify(want);
+  if (same) { pass++; lines.push(`<span class="ok">ok  </span> ${name}`); }
+  else {
+    fail++;
+    lines.push(`<span class="bad">FAIL</span> ${name}\n       got  ${JSON.stringify(got)}\n       want ${JSON.stringify(want)}`);
+  }
+  out.innerHTML = lines.join('\n');
+}
+
+const v = await (await fetch('/tests/auth-vectors.json')).json();
+const { byUid } = parseUsers(JSON.stringify(v.users));
+
+for (let i = 0; i < v.pbkdf2.length; i++) {
+  const c = v.pbkdf2[i];
+  const got = await pbkdf2(c.password, b64uDec(c.salt_b64u), c.iters);
+  check('pbkdf2/' + (i + 1), b64uEnc(got), c.expect_b64u);
+}
+
+for (let i = 0; i < v.passwords.length; i++) {
+  const c = v.passwords[i];
+  check('password/' + (i + 1), await verifyPassword({ pw: c.stored }, c.password), c.valid);
+}
+
+for (const c of v.tokens) {
+  /* A case may pin its own epoch — including the null and the '' that stand for
+     an unset LAUNCHPAD_AUTH_EPOCH — which is how the default itself gets
+     tested. scripts/authcheck.py reads the same field, so both implementations
+     answer the same question about the same case. */
+  const epoch = Object.prototype.hasOwnProperty.call(c, 'epoch') ? c.epoch : v.epoch;
+  const got = await verifyToken(v.secret, c.token, byUid, epoch, c.now);
+  check('token/' + c.name, got ? got.u : null, c.expect ? c.expect.u : null);
+}
+
+/* The one that actually proves parity: mint here with the same inputs Python
+   used, and compare bytes. Those inputs are read back out of the vector token
+   itself, so the check cannot drift from the file. */
+const valid = v.tokens.find(t => t.name === 'valid');
+const claims = JSON.parse(new TextDecoder().decode(b64uDec(valid.token.split('.')[1])));
+const admin = byUid.get(claims.u);
+const minted = await mintToken(v.secret, {
+  uid: claims.u, pwString: admin.pw, epoch: claims.e,
+  now: claims.iat, ttl: claims.exp - claims.iat
+});
+check('mint/byte-identical', minted, valid.token);
+check('userKey', await userKey(v.secret, admin.pw), claims.k);
+
+for (let i = 0; i < v.caps.length; i++) {
+  const c = v.caps[i];
+  check('caps/' + (i + 1) + ' ' + (c.role || '(no role)'),
+    await resolveCaps(c.role, c.overrides), c.expect);
+}
+
+document.getElementById('sum').innerHTML = fail
+  ? `<span class="bad">${fail} FAILED</span> of ${pass + fail}`
+  : `<span class="ok">all ${pass} passed</span>`;
+document.title = fail ? `FAIL ${fail}` : `pass ${pass}`;
+</script>

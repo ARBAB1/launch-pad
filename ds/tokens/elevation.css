@@ -1,0 +1,10 @@
+:root{
+  /* Shadows are low-contrast and blue-tinted; nothing here is grey or black. */
+  --shadow-hairline:0 1px 2px rgba(20,46,86,.05);
+  --shadow-card:0 1px 2px rgba(20,46,86,.04),0 8px 20px rgba(20,46,86,.05);
+  --shadow-raised:0 2px 4px rgba(20,46,86,.05),0 16px 32px rgba(20,46,86,.08);
+  --shadow-float:0 8px 16px rgba(20,46,86,.08),0 28px 56px rgba(20,46,86,.12);
+  --shadow-panel:0 10px 30px rgba(14,37,71,.28);
+  --shadow-inset-track:inset 0 0 0 1px rgba(20,46,86,.05);
+  --blur-glass:blur(14px); /* @kind other */
+}

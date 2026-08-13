@@ -1,0 +1,11 @@
+{
+  "name": "launchpad-functions",
+  "description": "Launch Pad — AI key proxy and the shared record",
+  "engines": { "node": "20" },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.1"
+  },
+  "private": true
+}

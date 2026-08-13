@@ -1,0 +1,90 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firebase/**",
+      "functions/**",
+      "design/**",
+      "data/**",
+      "server.py",
+      "serve.sh",
+      "scripts/**",
+      "**/.*",
+      "**/node_modules/**",
+      "authlib.py",
+      "tests/**",
+      "firestore.rules",
+      "__pycache__/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/auth/**",
+        "function": "auth"
+      },
+      {
+        "source": "/api/auth",
+        "function": "auth"
+      },
+      {
+        "source": "/api/policy/**",
+        "function": "policy"
+      },
+      {
+        "source": "/api/policy",
+        "function": "policy"
+      },
+      {
+        "source": "/api/ai/**",
+        "function": "ai"
+      },
+      {
+        "source": "/api/ai",
+        "function": "ai"
+      },
+      {
+        "source": "/api/state/**",
+        "function": "state"
+      },
+      {
+        "source": "/api/state",
+        "function": "state"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/api/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      }
+    ]
+  },
+  "functions": {
+    "source": "firebase/functions"
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
